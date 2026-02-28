@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BMeals V2 — Precision Nutrition for GLP-1 Medication Users. Personalised meal plans, clinician portal, and audit-grade traceability.">
+<title>BMeals V2 — Precision Nutrition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-logo">B<span>M</span>eals<sup style="font-size:10px;color:var(--mint);vertical-align:super;margin-left:2px">V2</sup></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" id="tab-patient" onclick="showScreen('patient')" aria-label="My Plan">My Plan</button>
+    <button class="nav-tab" id="tab-onboard" onclick="showScreen('onboard')" aria-label="Onboarding">Onboarding</button>
+    <button class="nav-tab" id="tab-clinician" onclick="showScreen('clinician')" aria-label="Clinic Portal">Clinic Portal</button>
+    <button class="nav-tab" id="tab-audit" onclick="showScreen('audit')" aria-label="Audit Log">Audit Log</button>
+    <button class="nav-tab" id="tab-rules" onclick="showScreen('rules')" aria-label="Rules Engine">Rules Engine</button>
+  </div>
+  <div class="nav-right">
+    <span class="nav-badge">GLP-1 Active</span>
+    <div class="nav-avatar" tabindex="0" role="button" aria-label="User profile">SH</div>
+  </div>
+</nav>
+
+<!-- ===== PATIENT DASHBOARD ===== -->
+<main class="screen patient-dashboard active" id="screen-patient" role="main" aria-label="Patient Dashboard">
+  <div class="dash-hero">
+    <div>
+      <h1 class="dash-greeting">Good morning,<br><em>Sarah.</em></h1>
+      <p class="dash-subtitle">Week 6 of your semaglutide programme. Today's plan is adapted for day 2 post-injection — lighter volumes, higher protein density.</p>
+    </div>
+    <div class="glp1-card" role="region" aria-label="Active Medication">
+      <div class="glp1-header">
+        <div class="glp1-icon" aria-hidden="true">💊</div>
+        <div>
+          <div class="glp1-label">Active Medication</div>
+          <div class="glp1-drug">Wegovy® (Semaglutide)</div>
+        </div>
+      </div>
+      <div class="glp1-details">
+        <div class="glp1-detail">
+          <div class="glp1-detail-label">Current Dose</div>
+          <div class="glp1-detail-val">1.0 mg/week</div>
+        </div>
+        <div class="glp1-detail">
+          <div class="glp1-detail-label">Injection Day</div>
+          <div class="glp1-detail-val">Monday</div>
+        </div>
+        <div class="glp1-detail">
+          <div class="glp1-detail-label">Programme Week</div>
+          <div class="glp1-detail-val">Week 6</div>
+        </div>
+        <div class="glp1-detail">
+          <div class="glp1-detail-label">Next Escalation</div>
+          <div class="glp1-detail-val">Week 8</div>
+        </div>
+      </div>
+      <div class="injection-timer" role="status">
+        <div class="injection-dot" aria-hidden="true"></div>
+        <div class="injection-text">Day 2 post-injection — nausea-adapted menu active</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-body">
+    <div class="dash-main">
+
+      <!-- Nausea alert -->
+      <div class="nausea-alert" role="alert">
+        <div class="nausea-icon" aria-hidden="true">🌿</div>
+        <div>
+          <div class="nausea-title">Post-injection adaptation active (Day 2)</div>
+          <div class="nausea-text">Your meals today are smaller in volume, lower in fat, and easier to digest. Protein targets are maintained. This adapts automatically based on your injection schedule.</div>
+        </div>
+      </div>
+
+      <!-- Today's Meals -->
+      <section class="card" aria-label="Today's Meal Plan">
+        <div class="card-header">
+          <h2 class="card-title">Today's Meal Plan</h2>
+          <span style="font-size:12px;color:var(--muted)">Rules v2.1.0 · 1,420 kcal target</span>
+        </div>
+        <div class="card-body">
+          <div class="meals-list" role="list">
+            <div class="meal-row completed" role="listitem" tabindex="0">
+              <div class="meal-emoji" aria-hidden="true">🥣</div>
+              <div class="meal-info">
+                <div class="meal-name">Greek yoghurt with berries &amp; hemp seeds</div>
+                <div class="meal-meta">Breakfast · High protein · Low fat · 7:30 AM</div>
+              </div>
+              <div class="meal-kcal">310<span style="font-size:11px;color:var(--muted)"> kcal</span></div>
+              <div class="meal-check done" aria-label="Completed">✓</div>
+            </div>
+            <div class="meal-row" role="listitem" tabindex="0">
+              <div class="meal-emoji" aria-hidden="true">🥗</div>
+              <div class="meal-info">
+                <div class="meal-name">Poached chicken &amp; quinoa salad</div>
+                <div class="meal-meta">Lunch · 35g protein · Small portion · 12:30 PM</div>
+              </div>
+              <div class="meal-kcal">425<span style="font-size:11px;color:var(--muted)"> kcal</span></div>
+              <div class="meal-check" aria-label="Pending"></div>
+            </div>
+            <div class="meal-row" role="listitem" tabindex="0">
+              <div class="meal-emoji" aria-hidden="true">🍵</div>
+              <div class="meal-info">
+                <div class="meal-name">Miso soup with soft tofu &amp; edamame</div>
+                <div class="meal-meta">Snack · Gentle on digestion · 3:30 PM</div>
+              </div>
+              <div class="meal-kcal">180<span style="font-size:11px;color:var(--muted)"> kcal</span></div>
+              <div class="meal-check" aria-label="Pending"></div>
+            </div>
+            <div class="meal-row" role="listitem" tabindex="0">
+              <div class="meal-emoji" aria-hidden="true">🐟</div>
+              <div class="meal-info">
+                <div class="meal-name">Baked salmon with steamed courgette</div>
+                <div class="meal-meta">Dinner · 40g protein · Easy digest · 6:30 PM</div>
+              </div>
+              <div class="meal-kcal">505<span style="font-size:11px;color:var(--muted)"> kcal</span></div>
+              <div class="meal-check" aria-label="Pending"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Macros -->
+      <section class="card" aria-label="Daily Macro Targets">
+        <div class="card-header">
+          <h2 class="card-title">Daily Targets</h2>
+          <span style="font-size:12px;color:var(--muted)">Protein floor enforced · 1.2g/kg</span>
+        </div>
+        <div class="card-body">
+          <div class="macros-grid" role="list">
+            <div class="macro-item" role="listitem">
+              <div class="macro-ring" aria-label="Calories: 310 of 1420">
+                <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#EEE" stroke-width="7"/>
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#1A4A30" stroke-width="7" stroke-dasharray="163.4" stroke-dashoffset="40" stroke-linecap="round"/>
+                </svg>
+                <div class="macro-val">310</div>
+              </div>
+              <div class="macro-label">310 / 1420 kcal</div>
+            </div>
+            <div class="macro-item" role="listitem">
+              <div class="macro-ring" aria-label="Protein: 27g of 96g">
+                <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#EEE" stroke-width="7"/>
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#7DB892" stroke-width="7" stroke-dasharray="163.4" stroke-dashoffset="60" stroke-linecap="round"/>
+                </svg>
+                <div class="macro-val" style="font-size:13px">27g</div>
+              </div>
+              <div class="macro-label">27 / 96g Protein</div>
+            </div>
+            <div class="macro-item" role="listitem">
+              <div class="macro-ring" aria-label="Fat: 12g of 47g">
+                <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#EEE" stroke-width="7"/>
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#C8883A" stroke-width="7" stroke-dasharray="163.4" stroke-dashoffset="100" stroke-linecap="round"/>
+                </svg>
+                <div class="macro-val" style="font-size:13px">12g</div>
+              </div>
+              <div class="macro-label">12 / 47g Fat</div>
+            </div>
+            <div class="macro-item" role="listitem">
+              <div class="macro-ring" aria-label="Carbs: 31g of 148g">
+                <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#EEE" stroke-width="7"/>
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#4A7C59" stroke-width="7" stroke-dasharray="163.4" stroke-dashoffset="110" stroke-linecap="round"/>
+                </svg>
+                <div class="macro-val" style="font-size:13px">31g</div>
+              </div>
+              <div class="macro-label">31 / 148g Carbs</div>
+            </div>
+          </div>
+          <div class="progress-bars" role="list" aria-label="Micronutrient progress">
+            <div class="prog-row" role="listitem">
+              <div class="prog-label">B12</div>
+              <div class="prog-track" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="B12 88%">
+                <div class="prog-fill" style="width:88%;background:var(--sage)"></div>
+              </div>
+              <div class="prog-val">88%</div>
+            </div>
+            <div class="prog-row" role="listitem">
+              <div class="prog-label">Iron</div>
+              <div class="prog-track" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Iron 62%">
+                <div class="prog-fill" style="width:62%;background:var(--amber)"></div>
+              </div>
+              <div class="prog-val">62%</div>
+            </div>
+            <div class="prog-row" role="listitem">
+              <div class="prog-label">Zinc</div>
+              <div class="prog-track" role="progressbar" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100" aria-label="Zinc 74%">
+                <div class="prog-fill" style="width:74%;background:var(--sage)"></div>
+              </div>
+              <div class="prog-val">74%</div>
+            </div>
+            <div class="prog-row" role="listitem">
+              <div class="prog-label">Water</div>
+              <div class="prog-track" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Water 900ml">
+                <div class="prog-fill" style="width:45%;background:var(--teal)"></div>
+              </div>
+              <div class="prog-val">900ml</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="dash-side">
+      <!-- Weekly stats -->
+      <section class="card" aria-label="Week 6 Progress">
+        <div class="card-header"><h2 class="card-title">Week 6 Progress</h2></div>
+        <div class="card-body">
+          <div class="stats-row" style="margin-bottom:16px">
+            <div class="stat-box">
+              <div class="stat-val">−1.2<span style="font-size:14px">kg</span></div>
+              <div class="stat-label">Weight change</div>
+              <div class="stat-delta">↓ On track</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">86<span style="font-size:14px">%</span></div>
+              <div class="stat-label">Adherence</div>
+              <div class="stat-delta">↑ +4% vs wk5</div>
+            </div>
+          </div>
+          <div class="chart-area" role="img" aria-label="Weekly adherence bar chart">
+            <div class="chart-bar" style="height:60%" title="Monday"></div>
+            <div class="chart-bar" style="height:75%" title="Tuesday"></div>
+            <div class="chart-bar" style="height:55%" title="Wednesday"></div>
+            <div class="chart-bar" style="height:80%" title="Thursday"></div>
+            <div class="chart-bar" style="height:70%" title="Friday"></div>
+            <div class="chart-bar highlight" style="height:86%" title="Saturday (current)"></div>
+            <div class="chart-bar" style="height:40%;opacity:0.3" title="Sunday"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px" aria-hidden="true">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alerts -->
+      <section class="card" aria-label="Flagged Alerts">
+        <div class="card-header"><h2 class="card-title">Flagged Alerts</h2></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:8px" role="list">
+            <div role="listitem" style="padding:12px;border-radius:12px;background:rgba(200,136,58,0.08);border:1px solid rgba(200,136,58,0.2)">
+              <div style="font-size:12px;font-weight:600;color:var(--amber)">⚠ Iron intake low (62% RDA)</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px">3 consecutive days below threshold. Clinician notified.</div>
+            </div>
+            <div role="listitem" style="padding:12px;border-radius:12px;background:rgba(39,174,96,0.06);border:1px solid rgba(39,174,96,0.15)">
+              <div style="font-size:12px;font-weight:600;color:#27AE60">✓ Protein floor maintained</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px">96g/day target met for 5/6 days this week.</div>
+            </div>
+            <div role="listitem" style="padding:12px;border-radius:12px;background:rgba(26,107,90,0.06);border:1px solid rgba(26,107,90,0.15)">
+              <div style="font-size:12px;font-weight:600;color:var(--teal)">ℹ Calorie floor safeguard</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px">Plan enforces minimum 1,000 kcal/day. Applied Tuesday.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rules version -->
+      <div style="background:var(--forest);border-radius:16px;padding:16px;color:white" role="region" aria-label="Plan Traceability">
+        <div style="font-size:10px;letter-spacing:1px;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:8px">Plan Traceability</div>
+        <div style="font-family:monospace;font-size:13px;color:var(--mint);margin-bottom:6px">Rules Engine v2.1.0</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);line-height:1.6">Published 12 Jan 2026 · Reviewed by clinical team · GLP-1 Escalation Phase 2</div>
+        <div style="margin-top:10px;font-size:10px;color:rgba(255,255,255,0.3);font-family:monospace">Audit ID: a4f2e891-3d...</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ===== ONBOARDING (GLP-1 STEP) ===== -->
+<div class="screen" id="screen-onboard" role="main" aria-label="Onboarding Step 5">
+  <div class="onboard-screen">
+    <div class="onboard-card">
+      <div class="onboard-step-indicator" role="progressbar" aria-valuenow="5" aria-valuemin="1" aria-valuemax="6" aria-label="Step 5 of 6">
+        <div class="onboard-step done"></div>
+        <div class="onboard-step done"></div>
+        <div class="onboard-step done"></div>
+        <div class="onboard-step done"></div>
+        <div class="onboard-step current"></div>
+        <div class="onboard-step"></div>
+      </div>
+      <div class="onboard-eyebrow">Step 5 of 6</div>
+      <h1 class="onboard-title">Your GLP-1 medication</h1>
+      <p class="onboard-sub">To personalise your meal plan for your treatment, we need a few details about your medication. This information is used only by the nutrition engine and shared with your enrolled clinic.</p>
+
+      <div class="info-box">
+        <div class="info-box-icon" aria-hidden="true">🔒</div>
+        <div class="info-box-text">This data is stored securely in the UK, shared only with your authorised clinician, and used exclusively to generate your nutrition plan. It does not affect your medical treatment.</div>
+      </div>
+
+      <form id="glp1-form" onsubmit="return false;">
+        <div class="form-group">
+          <label class="form-label" for="glp1-medication">GLP-1 Medication</label>
+          <select id="glp1-medication" class="form-select">
+            <option>Wegovy® (Semaglutide injection)</option>
+            <option>Ozempic® (Semaglutide injection)</option>
+            <option>Saxenda® (Liraglutide injection)</option>
+            <option>Mounjaro® (Tirzepatide injection)</option>
+            <option>Rybelsus® (Semaglutide oral)</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="glp1-dose">Current Dose</label>
+            <select id="glp1-dose" class="form-select">
+              <option>0.25 mg/week</option>
+              <option>0.5 mg/week</option>
+              <option selected>1.0 mg/week</option>
+              <option>1.7 mg/week</option>
+              <option>2.4 mg/week</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="glp1-day">Injection Day</label>
+            <select id="glp1-day" class="form-select">
+              <option selected>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="glp1-week">Programme Week</label>
+          <input id="glp1-week" type="number" class="form-input" value="6" min="1" max="52" placeholder="Which week of your programme are you in?">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Common side effects you experience</label>
+          <div class="chip-row" role="group" aria-label="Side effects">
+            <div class="chip selected" role="checkbox" aria-checked="true" tabindex="0" onclick="toggleChip(this)" onkeypress="if(event.key==='Enter'||event.key===' ')toggleChip(this)">Nausea</div>
+            <div class="chip" role="checkbox" aria-checked="false" tabindex="0" onclick="toggleChip(this)" onkeypress="if(event.key==='Enter'||event.key===' ')toggleChip(this)">Vomiting</div>
+            <div class="chip selected" role="checkbox" aria-checked="true" tabindex="0" onclick="toggleChip(this)" onkeypress="if(event.key==='Enter'||event.key===' ')toggleChip(this)">Reduced appetite</div>
+            <div class="chip" role="checkbox" aria-checked="false" tabindex="0" onclick="toggleChip(this)" onkeypress="if(event.key==='Enter'||event.key===' ')toggleChip(this)">Constipation</div>
+            <div class="chip" role="checkbox" aria-checked="false" tabindex="0" onclick="toggleChip(this)" onkeypress="if(event.key==='Enter'||event.key===' ')toggleChip(this)">Fatigue</div>
+            <div class="chip" role="checkbox" aria-checked="false" tabindex="0" onclick="toggleChip(this)" onkeypress="if(event.key==='Enter'||event.key===' ')toggleChip(this)">None</div>
+          </div>
+        </div>
+
+        <div class="onboard-footer">
+          <button type="button" class="onboard-back" onclick="showScreen('patient')">← Back</button>
+          <button type="submit" class="btn btn-primary btn-lg" onclick="showScreen('patient')">Continue →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CLINICIAN PORTAL ===== -->
+<div class="screen" id="screen-clinician" role="main" aria-label="Clinician Portal">
+  <div class="portal-layout">
+    <aside class="portal-sidebar" role="complementary" aria-label="Clinic navigation">
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Overview</div>
+        <div class="sidebar-item active" tabindex="0" role="button" aria-label="Patients"><span class="sidebar-icon" aria-hidden="true">👥</span> Patients <span class="sidebar-badge">12</span></div>
+        <div class="sidebar-item" tabindex="0" role="button" aria-label="Analytics"><span class="sidebar-icon" aria-hidden="true">📊</span> Analytics</div>
+        <div class="sidebar-item" tabindex="0" role="button" aria-label="Alerts"><span class="sidebar-icon" aria-hidden="true">🔔</span> Alerts <span class="sidebar-badge">3</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Tools</div>
+        <div class="sidebar-item" tabindex="0" role="button"><span class="sidebar-icon" aria-hidden="true">📥</span> CSV Export</div>
+        <div class="sidebar-item" tabindex="0" role="button"><span class="sidebar-icon" aria-hidden="true">📋</span> Audit View</div>
+        <div class="sidebar-item" tabindex="0" role="button"><span class="sidebar-icon" aria-hidden="true">⚙️</span> Settings</div>
+      </div>
+      <div style="flex:1"></div>
+      <div class="sidebar-clinic">
+        <div class="sidebar-clinic-name">Harley Street Obesity Clinic</div>
+        <div class="sidebar-clinic-sub">Dr. James Thornton · Lead Clinician</div>
+        <div class="sidebar-clinic-badge">✓ DPA Signed</div>
+      </div>
+    </aside>
+    <div class="portal-main">
+      <header class="portal-header">
+        <h1 class="portal-title">Patient Roster</h1>
+        <p class="portal-subtitle">12 active patients · Harley Street Obesity Clinic · GLP-1 Programme</p>
+      </header>
+
+      <div class="portal-stats" role="list" aria-label="Clinic statistics">
+        <div class="portal-stat" role="listitem">
+          <div class="portal-stat-val">12</div>
+          <div class="portal-stat-label">Active Patients</div>
+          <div class="portal-stat-trend">↑ 2 this month</div>
+        </div>
+        <div class="portal-stat" role="listitem">
+          <div class="portal-stat-val">84<span style="font-size:18px">%</span></div>
+          <div class="portal-stat-label">Avg. Adherence</div>
+          <div class="portal-stat-trend">↑ +6% vs last month</div>
+        </div>
+        <div class="portal-stat" role="listitem">
+          <div class="portal-stat-val">3</div>
+          <div class="portal-stat-label">Active Alerts</div>
+          <div class="portal-stat-trend" style="color:var(--amber)">Requires review</div>
+        </div>
+        <div class="portal-stat" role="listitem">
+          <div class="portal-stat-val">v2.1</div>
+          <div class="portal-stat-label">Rules Version</div>
+          <div class="portal-stat-trend">All patients current</div>
+        </div>
+      </div>
+
+      <div class="export-bar" role="form" aria-label="Export patient data">
+        <span class="export-bar-label">📥 Export patient data for clinical review</span>
+        <label class="sr-only" for="export-from">From date</label>
+        <input id="export-from" type="date" value="2026-01-01">
+        <span style="font-size:12px;color:var(--muted)" aria-hidden="true">to</span>
+        <label class="sr-only" for="export-to">To date</label>
+        <input id="export-to" type="date" value="2026-02-28">
+        <button class="btn btn-outline btn-sm">Preview</button>
+        <button class="btn btn-amber btn-sm">Export CSV</button>
+      </div>
+
+      <div class="patients-grid" role="list" aria-label="Patient roster">
+        <div class="patient-row" role="listitem" tabindex="0">
+          <div class="patient-avatar" style="background:linear-gradient(135deg,#1A4A30,#4A7C59)" aria-hidden="true">SH</div>
+          <div>
+            <div class="patient-name">Sarah Harrison</div>
+            <div class="patient-meta">F, 38 · Wegovy 1.0mg · Week 6 · Adherence: 86%</div>
+          </div>
+          <div class="patient-macros">
+            <div class="patient-macro-item"><div class="patient-macro-val">1,420</div><div class="patient-macro-label">kcal</div></div>
+            <div class="patient-macro-item"><div class="patient-macro-val">96g</div><div class="patient-macro-label">protein</div></div>
+          </div>
+          <div class="patient-tags">
+            <span class="tag tag-med">Semaglutide</span>
+            <span class="tag tag-alert">⚠ Iron low</span>
+          </div>
+          <button class="btn btn-outline btn-sm" aria-label="View Sarah Harrison">View</button>
+        </div>
+
+        <div class="patient-row" role="listitem" tabindex="0">
+          <div class="patient-avatar" style="background:linear-gradient(135deg,#2C4A7C,#4A6DAA)" aria-hidden="true">MB</div>
+          <div>
+            <div class="patient-name">Marcus Bennett</div>
+            <div class="patient-meta">M, 52 · Mounjaro 5mg · Week 12 · Adherence: 91%</div>
+          </div>
+          <div class="patient-macros">
+            <div class="patient-macro-item"><div class="patient-macro-val">1,650</div><div class="patient-macro-label">kcal</div></div>
+            <div class="patient-macro-item"><div class="patient-macro-val">118g</div><div class="patient-macro-label">protein</div></div>
+          </div>
+          <div class="patient-tags">
+            <span class="tag tag-med">Tirzepatide</span>
+            <span class="tag tag-ok">✓ On track</span>
+          </div>
+          <button class="btn btn-outline btn-sm" aria-label="View Marcus Bennett">View</button>
+        </div>
+
+        <div class="patient-row" role="listitem" tabindex="0">
+          <div class="patient-avatar" style="background:linear-gradient(135deg,#6A2C4A,#AA4A6D)" aria-hidden="true">PC</div>
+          <div>
+            <div class="patient-name">Priya Chandrasekaran</div>
+            <div class="patient-meta">F, 44 · Saxenda 1.8mg · Week 3 · Adherence: 72%</div>
+          </div>
+          <div class="patient-macros">
+            <div class="patient-macro-item"><div class="patient-macro-val">1,280</div><div class="patient-macro-label">kcal</div></div>
+            <div class="patient-macro-item"><div class="patient-macro-val">84g</div><div class="patient-macro-label">protein</div></div>
+          </div>
+          <div class="patient-tags">
+            <span class="tag tag-med">Liraglutide</span>
+            <span class="tag tag-alert">⚠ Floor applied</span>
+            <span class="tag tag-alert">⚠ Low adherence</span>
+          </div>
+          <button class="btn btn-outline btn-sm" aria-label="View Priya Chandrasekaran">View</button>
+        </div>
+
+        <div class="patient-row" role="listitem" tabindex="0">
+          <div class="patient-avatar" style="background:linear-gradient(135deg,#3A5A2C,#6A8A4A)" aria-hidden="true">TW</div>
+          <div>
+            <div class="patient-name">Tom Whitfield</div>
+            <div class="patient-meta">M, 61 · Wegovy 0.5mg · Week 2 · Adherence: 78%</div>
+          </div>
+          <div class="patient-macros">
+            <div class="patient-macro-item"><div class="patient-macro-val">1,550</div><div class="patient-macro-label">kcal</div></div>
+            <div class="patient-macro-item"><div class="patient-macro-val">102g</div><div class="patient-macro-label">protein</div></div>
+          </div>
+          <div class="patient-tags">
+            <span class="tag tag-med">Semaglutide</span>
+            <span class="tag tag-week">Wk 2 — Onboarding</span>
+          </div>
+          <button class="btn btn-outline btn-sm" aria-label="View Tom Whitfield">View</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AUDIT LOG ===== -->
+<div class="screen" id="screen-audit" role="main" aria-label="Audit Log">
+  <div class="audit-layout">
+    <div class="audit-header">
+      <div>
+        <h1 style="font-family:'Fraunces',serif;font-size:28px;font-weight:600;color:var(--forest);letter-spacing:-0.5px">Audit Log</h1>
+        <p style="font-size:14px;color:var(--muted);margin-top:4px">Append-only · Insert-only at database role level · All clinical outputs traced</p>
+      </div>
+      <div class="audit-filter" role="search" aria-label="Filter audit records">
+        <label class="sr-only" for="audit-tenant">Tenant</label>
+        <select id="audit-tenant">
+          <option>All tenants</option>
+          <option>Harley Street Obesity Clinic</option>
+          <option>Manchester Weight Clinic</option>
+        </select>
+        <label class="sr-only" for="audit-trigger">Trigger</label>
+        <select id="audit-trigger">
+          <option>All triggers</option>
+          <option>patient_onboarding</option>
+          <option>scheduled_refresh</option>
+          <option>clinician_override</option>
+          <option>clinic_csv_export</option>
+        </select>
+        <label class="sr-only" for="audit-from">From date</label>
+        <input id="audit-from" type="date" value="2026-02-01">
+        <label class="sr-only" for="audit-to">To date</label>
+        <input id="audit-to" type="date" value="2026-02-28">
+        <button class="btn btn-primary btn-sm">Filter</button>
+        <button class="btn btn-outline btn-sm">Export</button>
+      </div>
+    </div>
+
+    <div style="background:rgba(26,107,90,0.06);border:1px solid rgba(26,107,90,0.2);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;gap:24px" role="status">
+      <div style="font-size:13px;color:var(--teal)">✓ <strong>Insert-only mode active</strong> — no UPDATE or DELETE privileges granted on this table</div>
+      <div style="font-size:13px;color:var(--muted)">Showing 1,847 records · Filtered to Feb 2026</div>
+    </div>
+
+    <div class="audit-table" role="region" aria-label="Audit records">
+      <table style="width:100%;border-collapse:collapse" aria-label="Audit log entries">
+        <thead class="audit-thead">
+          <tr>
+            <th scope="col">Audit ID</th>
+            <th scope="col">Timestamp</th>
+            <th scope="col">Patient</th>
+            <th scope="col">Tenant</th>
+            <th scope="col">Rules Version</th>
+            <th scope="col">Trigger</th>
+            <th scope="col">Calories</th>
+            <th scope="col">Protein</th>
+            <th scope="col">Flags</th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody class="audit-tbody">
+          <tr>
+            <td><span class="audit-id">a4f2e891-3d</span></td>
+            <td style="font-size:12px;color:var(--muted)">28 Feb 2026, 07:42</td>
+            <td style="font-weight:500">Sarah Harrison</td>
+            <td style="font-size:12px;color:var(--muted)">Harley St.</td>
+            <td><span class="audit-version">v2.1.0</span></td>
+            <td><span class="audit-trigger">scheduled_refresh</span></td>
+            <td style="font-family:'Fraunces',serif">1,420</td>
+            <td style="font-family:'Fraunces',serif">96g</td>
+            <td style="font-size:12px;color:var(--amber)">Iron ↓</td>
+            <td><span class="audit-eye" tabindex="0" role="button" aria-label="View detail for a4f2e891-3d">👁</span></td>
+          </tr>
+          <tr>
+            <td><span class="audit-id">b72c1a44-9f</span></td>
+            <td style="font-size:12px;color:var(--muted)">28 Feb 2026, 07:38</td>
+            <td style="font-weight:500">Marcus Bennett</td>
+            <td style="font-size:12px;color:var(--muted)">Harley St.</td>
+            <td><span class="audit-version">v2.1.0</span></td>
+            <td><span class="audit-trigger">scheduled_refresh</span></td>
+            <td style="font-family:'Fraunces',serif">1,650</td>
+            <td style="font-family:'Fraunces',serif">118g</td>
+            <td style="font-size:12px;color:#27AE60">—</td>
+            <td><span class="audit-eye" tabindex="0" role="button" aria-label="View detail for b72c1a44-9f">👁</span></td>
+          </tr>
+          <tr>
+            <td><span class="audit-id">c9d3f221-7a</span></td>
+            <td style="font-size:12px;color:var(--muted)">27 Feb 2026, 16:11</td>
+            <td style="font-weight:500">Priya Chandrasekaran</td>
+            <td style="font-size:12px;color:var(--muted)">Harley St.</td>
+            <td><span class="audit-version">v2.1.0</span></td>
+            <td><span class="audit-trigger">clinician_override</span></td>
+            <td style="font-family:'Fraunces',serif">1,280</td>
+            <td style="font-family:'Fraunces',serif">84g</td>
+            <td style="font-size:12px;color:var(--red)">Floor ⚡ Iron ↓</td>
+            <td><span class="audit-eye" tabindex="0" role="button" aria-label="View detail for c9d3f221-7a">👁</span></td>
+          </tr>
+          <tr>
+            <td><span class="audit-id">d1a8b093-2c</span></td>
+            <td style="font-size:12px;color:var(--muted)">27 Feb 2026, 14:05</td>
+            <td style="font-weight:500">All patients</td>
+            <td style="font-size:12px;color:var(--muted)">Harley St.</td>
+            <td><span class="audit-version">v2.1.0</span></td>
+            <td><span class="audit-trigger">clinic_csv_export</span></td>
+            <td style="font-size:12px;color:var(--muted)" colspan="2">12 patients · Dr. Thornton</td>
+            <td style="font-size:12px;color:#27AE60">—</td>
+            <td><span class="audit-eye" tabindex="0" role="button" aria-label="View detail for d1a8b093-2c">👁</span></td>
+          </tr>
+          <tr>
+            <td><span class="audit-id">e5f2c741-8b</span></td>
+            <td style="font-size:12px;color:var(--muted)">26 Feb 2026, 09:22</td>
+            <td style="font-weight:500">Tom Whitfield</td>
+            <td style="font-size:12px;color:var(--muted)">Harley St.</td>
+            <td><span class="audit-version">v2.1.0</span></td>
+            <td><span class="audit-trigger">patient_onboarding</span></td>
+            <td style="font-family:'Fraunces',serif">1,550</td>
+            <td style="font-family:'Fraunces',serif">102g</td>
+            <td style="font-size:12px;color:#27AE60">—</td>
+            <td><span class="audit-eye" tabindex="0" role="button" aria-label="View detail for e5f2c741-8b">👁</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RULES ENGINE ===== -->
+<div class="screen" id="screen-rules" role="main" aria-label="Rules Engine">
+  <div class="rules-layout">
+    <div class="rules-header">
+      <div>
+        <h1 style="font-family:'Fraunces',serif;font-size:28px;font-weight:600;color:var(--forest);letter-spacing:-0.5px">Rules Engine</h1>
+        <p style="font-size:14px;color:var(--muted);margin-top:4px">Versioned · Deterministic · Clinically reviewed · Append-only version history</p>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-outline">View Test Vectors</button>
+        <button class="btn btn-primary">Publish Draft</button>
+      </div>
+    </div>
+
+    <div class="rules-grid">
+      <div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:12px">Version History</div>
+        <div class="rules-list" role="list" aria-label="Rule versions">
+          <div class="rule-version-card active" role="listitem" tabindex="0">
+            <div class="rv-head">
+              <span class="rv-tag">v2.1.0</span>
+              <span class="rv-status rv-live">● Live</span>
+            </div>
+            <div class="rv-date">Published 12 Jan 2026</div>
+            <div class="rv-author">Reviewed: Dr. Thornton, R. Dietitian</div>
+          </div>
+          <div class="rule-version-card" role="listitem" tabindex="0">
+            <div class="rv-head">
+              <span class="rv-tag">v2.2.0-draft</span>
+              <span class="rv-status rv-draft">Draft</span>
+            </div>
+            <div class="rv-date">Created 22 Feb 2026</div>
+            <div class="rv-author">Pending clinical review</div>
+          </div>
+          <div class="rule-version-card" role="listitem" tabindex="0" style="opacity:0.6">
+            <div class="rv-head">
+              <span class="rv-tag">v2.0.0</span>
+              <span class="rv-status rv-deprecated">Deprecated</span>
+            </div>
+            <div class="rv-date">Published 01 Nov 2025</div>
+            <div class="rv-author">Superseded by v2.1.0</div>
+          </div>
+          <div class="rule-version-card" role="listitem" tabindex="0" style="opacity:0.6">
+            <div class="rv-head">
+              <span class="rv-tag">v1.0.0</span>
+              <span class="rv-status rv-deprecated">Deprecated</span>
+            </div>
+            <div class="rv-date">Published 01 Aug 2025</div>
+            <div class="rv-author">Initial regulated release</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-detail" role="region" aria-label="Rule version detail v2.1.0">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <span style="font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--forest)">v2.1.0</span>
+          <span class="rv-status rv-live" style="font-size:12px;padding:4px 12px">● Live in Production</span>
+          <div style="margin-left:auto;display:flex;gap:8px">
+            <button class="btn btn-outline btn-sm">JSON Export</button>
+            <button class="btn btn-outline btn-sm">Test Vectors</button>
+          </div>
+        </div>
+
+        <div class="rd-section">
+          <h2 class="rd-section-title">Calorie Calculation Rules</h2>
+          <div class="rule-item">
+            <div class="rule-item-key">Base formula</div>
+            <div class="rule-item-val">Mifflin-St Jeor × activity factor × GLP-1 reduction coefficient</div>
+            <div class="rule-item-flag">✓</div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-item-key">Calorie floor</div>
+            <div class="rule-item-val">Hard minimum: 1,000 kcal/day. Applied and flagged in audit log.</div>
+            <div class="rule-item-flag">✓</div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-item-key">GLP-1 reduction coefficient</div>
+            <div class="rule-item-val">0.88 × BMR for semaglutide / liraglutide · 0.85 × BMR for tirzepatide</div>
+            <div class="rule-item-flag">✓</div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-item-key">Escalation adjustment</div>
+            <div class="rule-item-val">Coefficient steps down 0.02 per dose escalation, min 0.80</div>
+            <div class="rule-item-flag">✓</div>
+          </div>
+        </div>
+
+        <div class="rd-section">
+          <h2 class="rd-section-title">Protein Rules (GLP-1 Specific)</h2>
+          <div class="rule-item">
+            <div class="rule-item-key">Protein floor</div>
+            <div class="rule-item-val">Minimum 1.2g per kg target body weight. Cannot be overridden.</div>
+            <div class="rule-item-flag" style="color:var(--amber)">🔒</div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-item-key">Post-injection (D1-3)</div>
+            <div class="rule-item-val">Protein maintained; meal volume reduced 30%; fat reduced to &lt;25% kcal</div>
+            <div class="rule-item-flag">✓</div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-item-key">Max protein ceiling</div>
+            <div class="rule-item-val">2.0g per kg target body weight (renal safety ceiling)</div>
+            <div class="rule-item-flag">✓</div>
+          </div>
+        </div>
+
+        <div class="rd-section">
+          <h2 class="rd-section-title">Micronutrient Alert Thresholds</h2>
+          <div class="rule-item">
+            <div class="rule-item-key">Alert trigger</div>
+            <div class="rule-item-val">Flag if dietary intake &lt;70% UK RDA for: B12, iron, zinc, magnesium</div>
+            <div class="rule-item-flag" style="color:var(--amber)">⚠</div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-item-key">Clinician notification</div>
+            <div class="rule-item-val">Auto-notify enrolled clinician if alert persists &gt;3 consecutive days</div>
+            <div class="rule-item-flag">✓</div>
+          </div>
+        </div>
+
+        <div class="rd-section">
+          <h2 class="rd-section-title">Test Vectors (Canonical)</h2>
+          <pre class="test-vector"><code>// Input → Expected Output (v2.1.0)
+{
+  "inputs": {
+    "sex": "F", "age": 38, "weight_kg": 85,
+    "height_cm": 165, "activity": "moderate",
+    "medication": "semaglutide",
+    "dose_mg": 1.0, "injection_day": "Monday",
+    "programme_week": 6
+  },
+  "expected": {
+    "calorie_target": 1420,
+    "protein_floor_g": 96,
+    "protein_target_g": 96,
+    "fat_target_g": 47,
+    "carb_target_g": 148,
+    "nausea_adapted": true,
+    "flags": ["iron_low_risk"]
+  }
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
